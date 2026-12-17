@@ -26,12 +26,14 @@ export default function Accordion({ faqitems }: AccordionProps) {
           >
             {item.question}
             <ChevronDown
-              className={`${item.id === openedItem ? "rotate-180 text-blue-500" : ""}`}
+              className={`transition-transform ${item.id === openedItem ? "rotate-180 text-blue-500" : ""}`}
             />
           </button>
-          <p className="px-5 py-4 text-sm leading-relaxed text-zinc-400 empty:hidden">
-            {item.id === openedItem ? `${item.answer}` : ""}
-          </p>
+          {openedItem === item.id && (
+            <p className="px-5 py-4 text-sm leading-relaxed text-zinc-400">
+              {item.answer}
+            </p>
+          )}
         </div>
       ))}
     </div>
